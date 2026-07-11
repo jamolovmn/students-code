@@ -1,0 +1,64 @@
+services:
+  piston:
+    image: ghcr.io/engineer-man/piston
+    container_name: piston
+    restart: unless-stopped
+    privileged: true
+    tmpfs:
+      - /piston/jobs
+    ulimits:
+      nofile:
+        soft: 90000
+        hard: 90000
+    networks:
+      - dasturlash-net
+    volumes:
+      - piston_packages:/piston/packages
+    healthcheck:
+      test: ["CMD", "node", "-e",
+        "require('http').get('http://localhost:2000/api/v2/runtimes',r=>{process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+
+  piston-init:
+    image: python:3.12-slim
+    container_name: piston-init
+    restart: "no"
+    depends_on:
+      piston:
+        condition: service_healthy
+    networks:
+      - dasturlash-net
+    volumes:
+      - ./scripts:/scripts:ro
+    command: python /scripts/install_piston_runtimes.py
+
+  dasturlash:
+    build: .
+    container_name: dasturlash
+    env_file: .env
+    ports:
+      - "8001:8000"
+    networks:
+      - dasturlash-net
+    volumes:
+      - ./outputs:/app/outputs
+    depends_on:
+      piston:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+networks:
+  dasturlash-net:
+    driver: bridge
+    name: dasturlash-net
+
+volumes:
+  piston_packages:

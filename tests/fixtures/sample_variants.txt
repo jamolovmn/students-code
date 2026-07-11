@@ -1,0 +1,28 @@
+DASTURLASH ASOSLARI — MUSTAQIL ISH VARIANTLARI
+
+Namuna (Example):
+Masala: 1 dan N gacha sonlar yig'indisini toping.
+Yechim (C++):
+int main() {
+    int n, sum = 0;
+    cin >> n;
+    for (int i = 1; i <= n; i++) sum += i;
+    cout << sum;
+    return 0;
+}
+Bu misolda faqat for sikli va oddiy o'zgaruvchilardan foydalanilgan.
+
+1-variant
+Masala: 1 dan 10 gacha bo'lgan toq sonlarni ekranga chiqaring.
+
+2-variant
+Masala: Berilgan n ta sonning o'rta arifmetigini hisoblang.
+
+3-variant
+Masala: Ikkita son kiritilsin. Ularning ko'paytmasini toping.
+
+4-variant
+Masala: 1 dan 100 gacha bo'lgan juft sonlar yig'indisini toping.
+
+5-variant
+Masala: n ta son kiritilsin. Ular orasidan eng kattasini toping.
