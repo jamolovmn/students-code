@@ -38,3 +38,8 @@ pytest tests/
 
 - `GET /health` — liveness check
 - `GET /health/ai` — verifies Gemini client can be instantiated
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
